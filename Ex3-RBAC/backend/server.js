@@ -15,8 +15,9 @@ const API_PREFIX = '/api/v1';
 const frontendPath = path.resolve(__dirname, '..', 'frontend');
 
 function allowedOrigins() {
-  return (process.env.CORS_ORIGINS || 'http://localhost:3001,http://127.0.0.1:3001,http://localhost:5500,http://127.0.0.1:5500')
+  const configured = (process.env.CORS_ORIGINS || 'http://localhost:3001,http://127.0.0.1:3001,http://localhost:5500,http://127.0.0.1:5500')
     .split(',').map((origin) => origin.trim()).filter(Boolean);
+  return [...new Set([...configured, 'https://chinh-rbac.netlify.app'])];
 }
 
 app.disable('x-powered-by');

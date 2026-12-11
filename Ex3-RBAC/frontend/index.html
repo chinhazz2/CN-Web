@@ -31,9 +31,8 @@
     const localHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
     const API_BASE = (window.RBAC_API_BASE || '').trim() || (localHost
       ? 'http://localhost:3001/api/v1'
-      : `${window.location.origin}/api/v1`);
+      : 'https://chinh-rbac-api.onrender.com/api/v1');
     const api = axios.create({ baseURL: API_BASE, timeout: 15000, headers: { 'Content-Type': 'application/json' } });
-
     api.interceptors.request.use((config) => {
       const token = sessionStorage.getItem('rbac_token');
       if (token) config.headers.Authorization = `Bearer ${token}`;
