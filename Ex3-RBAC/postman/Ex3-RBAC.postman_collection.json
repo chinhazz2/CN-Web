@@ -11,6 +11,10 @@
       "value": "http://localhost:3001/api/v1"
     },
     {
+      "key": "healthUrl",
+      "value": "http://localhost:3001/health"
+    },
+    {
       "key": "adminEmail",
       "value": "admin@rbac.local"
     },
@@ -142,7 +146,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/health"
+            "url": "{{healthUrl}}"
           },
           "event": [
             {
@@ -1686,8 +1690,42 @@
     },
     {
       "name": "Cleanup",
-      "description": "Xóa các fixture do collection tạo (target của T17 đã bị xóa mềm).",
+      "description": "Restore the manager role to the seeded account and remove the fixtures created by this collection (the T17 target is already soft-deleted).",
       "item": [
+        {
+          "name": "Cleanup - restore user-manager role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/users/{{managerId}}/roles/{{usermanagerRoleId}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"manager role restored\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
         {
           "name": "Cleanup - remove custom test role from holder",
           "request": {
