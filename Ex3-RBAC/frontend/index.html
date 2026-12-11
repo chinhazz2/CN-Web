@@ -6,16 +6,27 @@
   <meta name="theme-color" content="#111a2e" />
   <meta name="description" content="Quản lý người dùng và phân quyền theo vai trò RBAC" />
   <title>Quản lý người dùng &amp; RBAC</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./styles.css" />
   <script src="./config.js"></script>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script>
+    // Babel 8 defaults the React preset to the automatic runtime, which emits ESM imports.
+    // This page uses React's UMD globals, so compile JSX with React.createElement.
+    Babel.registerPreset('rbac-classic-react', {
+      presets: [
+        [Babel.availablePresets.env, {}],
+        [Babel.availablePresets.react, { runtime: 'classic' }],
+      ],
+    });
+  </script>
 </head>
 <body>
   <div id="root"><div class="boot">Đang tải ứng dụng…</div></div>
-  <script type="text/babel" data-presets="env,react">
+  <script type="text/babel" data-presets="rbac-classic-react">
     const { useEffect, useMemo, useState } = React;
     const localHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
     const API_BASE = (window.RBAC_API_BASE || '').trim() || (localHost
