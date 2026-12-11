@@ -39,6 +39,7 @@ async function authenticate(req, res, next) {
 function requirePermission(permission) {
   return (req, res, next) => {
     if (!req.user) return next(fail(401, 'UNAUTHENTICATED', 'Cần đăng nhập để tiếp tục.'));
+    console.log('Effective permissions:', req.permissions);
     if (!req.permissions.includes(permission)) {
       return next(fail(403, 'FORBIDDEN', `Bạn không có quyền ${permission}.`));
     }
